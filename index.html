@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Pyetra, minha metadinha ❤️🩷</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+  
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #1b1b1b 0%, #0a0a0a 100%);
+    color: #fff;
+    font-family: 'Great Vibes', cursive;
+    overflow-x: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Camada de fundo das pétalas */
+  #fundo-petalas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; /* fica atrás de tudo */
+  }
+
+  .petala {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, #ff4d6d, #ff0066);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+    opacity: 0.5;
+    animation: cair linear infinite;
+  }
+
+  @keyframes cair {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .dedicatoria {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #ffb6c1;
+    text-shadow: 0 0 10px #ffb6c1;
+    text-align: center;
+    animation: fadeIn 3s ease forwards;
+    z-index: 2;
+  }
+
+  .texto {
+    max-width: 750px;
+    text-align: center;
+    line-height: 1.7em;
+    font-size: 1.5em;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 25px rgba(255, 192, 203, 0.15);
+    backdrop-filter: blur(4px);
+    animation: fadeInText 2s ease-in-out;
+    z-index: 2;
+    position: relative;
+  }
+
+  @keyframes fadeInText {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Fundo de pétalas -->
+  <div id="fundo-petalas"></div>
+
+  <div class="dedicatoria">Para Pyetra, minha metadinha ❤️🩷</div>
+  <div class="texto" id="texto"></div>
+
+  <script>
+    const texto = `Sabe, tem dias que o mundo fica meio pesado… e hoje parece um desses.
+
+E por mais que eu não saiba o que dizer pra deixar tudo leve, eu só penso em ti.
+
+Porque de algum jeito, tu tem esse dom de acalmar até quando não fala nada.
+
+Eu não quero forçar sorriso, nem te encher de conselhos — só quero que tu saiba que eu tô aqui.
+
+Se tu quiser conversar, eu escuto. Se quiser silêncio, eu fico quieto contigo.
+
+Eu só quero ser alguém que faz tu se sentir segura, mesmo quando o dia tá estranho.
+
+Mas tem algo que eu preciso te dizer de verdade… Eu tenho medo de te perder, sim. Tenho medo, porque eu mudei por ti.
+
+Eu mudei demais. Eu não sou mais o mesmo — antes eu era frio, não ligava pra nada, achava que nada me atingia. Mas tu me fez sentir. Tu me fez querer que as coisas dessem certo.
+
+E todas as vezes que eu digo “eu te amo”, é porque eu realmente amo. Eu já me senti muito sozinho, e às vezes ainda me sinto… inseguro, insuficiente. Mas o que mais pesa é o medo de te perder.
+
+Porque eu não sei como seria sem ti. Pode parecer exagero, mas é real. Eu te amo com tudo o que sou — com o sangue, com a alma, com a vida. E eu faria de tudo por ti.
+
+Tu virou o meu porto, o meu descanso. A pessoa que eu quero cuidar, ouvir, proteger, ver sorrir.
+
+Então, por favor, cuida de ti. E lembra que eu tô aqui — não só por costume, mas porque te amo. E porque tu é, de verdade, o meu melhor pedaço.`;
+
+    let i = 0;
+    function digitar() {
+      if (i < texto.length) {
+        document.getElementById("texto").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(digitar, 35);
+      }
+    }
+    digitar();
+
+    // pétalas no fundo
+    const fundo = document.getElementById('fundo-petalas');
+    for (let j = 0; j < 25; j++) {
+      let petala = document.createElement("div");
+      petala.classList.add("petala");
+      petala.style.left = Math.random() * 100 + "vw";
+      petala.style.animationDuration = 6 + Math.random() * 5 + "s";
+      petala.style.animationDelay = Math.random() * 5 + "s";
+      fundo.appendChild(petala);
+    }
+  </script>
+</body>
+</html>
